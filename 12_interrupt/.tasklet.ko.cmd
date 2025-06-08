@@ -1,0 +1,1 @@
+cmd_/workdir/linux/IMX6ULL/drivers_linux/12_interrupt/tasklet.ko := arm-linux-gnueabihf-ld -EL -r  -T ./scripts/module-common.lds --build-id  -o /workdir/linux/IMX6ULL/drivers_linux/12_interrupt/tasklet.ko /workdir/linux/IMX6ULL/drivers_linux/12_interrupt/tasklet.o /workdir/linux/IMX6ULL/drivers_linux/12_interrupt/tasklet.mod.o

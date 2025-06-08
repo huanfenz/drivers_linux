@@ -1,0 +1,3 @@
+kernel//workdir/linux/IMX6ULL/drivers_linux/12_interrupt/imx6uirq.ko
+kernel//workdir/linux/IMX6ULL/drivers_linux/12_interrupt/tasklet.ko
+kernel//workdir/linux/IMX6ULL/drivers_linux/12_interrupt/work.ko

@@ -1,0 +1,1 @@
+cmd_/workdir/linux/IMX6ULL/drivers_linux/18_miscbeep/miscbeep.ko := arm-linux-gnueabihf-ld -EL -r  -T ./scripts/module-common.lds --build-id  -o /workdir/linux/IMX6ULL/drivers_linux/18_miscbeep/miscbeep.ko /workdir/linux/IMX6ULL/drivers_linux/18_miscbeep/miscbeep.o /workdir/linux/IMX6ULL/drivers_linux/18_miscbeep/miscbeep.mod.o

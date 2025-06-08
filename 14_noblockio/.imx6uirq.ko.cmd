@@ -1,0 +1,1 @@
+cmd_/workdir/linux/IMX6ULL/drivers_linux/14_noblockio/imx6uirq.ko := arm-linux-gnueabihf-ld -EL -r  -T ./scripts/module-common.lds --build-id  -o /workdir/linux/IMX6ULL/drivers_linux/14_noblockio/imx6uirq.ko /workdir/linux/IMX6ULL/drivers_linux/14_noblockio/imx6uirq.o /workdir/linux/IMX6ULL/drivers_linux/14_noblockio/imx6uirq.mod.o

@@ -20,9 +20,9 @@ struct driver_dev {
     int major;
     int minor;
     struct cdev cdev;       /* 字符设备 */
-    struct class *class;    /* 类 */
-    struct device *device;  /* 设备 */
-    struct device_node *nd; /* 设备节点 */
+    struct class *class;    /* 设备类 */
+    struct device *device;  /* 设备节点 */
+    struct device_node *nd; /* 设备树节点 */
 };
 
 struct driver_dev dev;

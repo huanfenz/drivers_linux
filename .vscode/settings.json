@@ -30,6 +30,13 @@
         "gfp.h": "c",
         "device.h": "c",
         "module.h": "c",
-        "of_irq.h": "c"
+        "of_irq.h": "c",
+        "typeinfo": "c",
+        "type_traits": "c",
+        "of.h": "c",
+        "platform_device.h": "c",
+        "fcntl.h": "c",
+        "ide.h": "c",
+        "new": "c"
     }
 }

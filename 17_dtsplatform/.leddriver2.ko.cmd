@@ -1,0 +1,1 @@
+cmd_/workdir/linux/IMX6ULL/drivers_linux/17_dtsplatform/leddriver2.ko := arm-linux-gnueabihf-ld -EL -r  -T ./scripts/module-common.lds --build-id  -o /workdir/linux/IMX6ULL/drivers_linux/17_dtsplatform/leddriver2.ko /workdir/linux/IMX6ULL/drivers_linux/17_dtsplatform/leddriver2.o /workdir/linux/IMX6ULL/drivers_linux/17_dtsplatform/leddriver2.mod.o

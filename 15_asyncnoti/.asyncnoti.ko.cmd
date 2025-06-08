@@ -1,0 +1,1 @@
+cmd_/workdir/linux/IMX6ULL/drivers_linux/15_asyncnoti/asyncnoti.ko := arm-linux-gnueabihf-ld -EL -r  -T ./scripts/module-common.lds --build-id  -o /workdir/linux/IMX6ULL/drivers_linux/15_asyncnoti/asyncnoti.ko /workdir/linux/IMX6ULL/drivers_linux/15_asyncnoti/asyncnoti.o /workdir/linux/IMX6ULL/drivers_linux/15_asyncnoti/asyncnoti.mod.o
