@@ -37,6 +37,8 @@
         "platform_device.h": "c",
         "fcntl.h": "c",
         "ide.h": "c",
-        "new": "c"
+        "new": "c",
+        "ap3216creg.h": "c",
+        "spi.h": "c"
     }
 }
