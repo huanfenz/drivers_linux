@@ -20,8 +20,27 @@ __attribute__((section("__versions"))) = {
 	{ 0xfa985410, __VMLINUX_SYMBOL_STR(module_layout) },
 	{ 0x87a740ad, __VMLINUX_SYMBOL_STR(driver_unregister) },
 	{ 0x34ce7e95, __VMLINUX_SYMBOL_STR(spi_register_driver) },
-	{ 0xefd6cf06, __VMLINUX_SYMBOL_STR(__aeabi_unwind_cpp_pr0) },
+	{ 0xfbe0f876, __VMLINUX_SYMBOL_STR(spi_setup) },
+	{ 0x17d73699, __VMLINUX_SYMBOL_STR(device_create) },
+	{ 0x3c8c7d13, __VMLINUX_SYMBOL_STR(__class_create) },
+	{ 0xfeb25d8b, __VMLINUX_SYMBOL_STR(cdev_add) },
+	{ 0xb6828306, __VMLINUX_SYMBOL_STR(cdev_init) },
+	{ 0x29537c9e, __VMLINUX_SYMBOL_STR(alloc_chrdev_region) },
+	{ 0x8e865d3c, __VMLINUX_SYMBOL_STR(arm_delay_ops) },
+	{ 0x67c2fa54, __VMLINUX_SYMBOL_STR(__copy_to_user) },
+	{ 0x4d523d7b, __VMLINUX_SYMBOL_STR(spi_write_then_read) },
+	{ 0x37a0cba, __VMLINUX_SYMBOL_STR(kfree) },
+	{ 0xaf26be77, __VMLINUX_SYMBOL_STR(spi_sync) },
+	{ 0xfa2a45e, __VMLINUX_SYMBOL_STR(__memzero) },
+	{ 0x5f754e5a, __VMLINUX_SYMBOL_STR(memset) },
+	{ 0xcca6874c, __VMLINUX_SYMBOL_STR(kmem_cache_alloc) },
+	{ 0x208614a6, __VMLINUX_SYMBOL_STR(kmalloc_caches) },
+	{ 0x7485e15e, __VMLINUX_SYMBOL_STR(unregister_chrdev_region) },
+	{ 0xb37da9a1, __VMLINUX_SYMBOL_STR(cdev_del) },
+	{ 0x495be299, __VMLINUX_SYMBOL_STR(class_destroy) },
+	{ 0xe6e17706, __VMLINUX_SYMBOL_STR(device_destroy) },
 	{ 0x27e1a049, __VMLINUX_SYMBOL_STR(printk) },
+	{ 0xefd6cf06, __VMLINUX_SYMBOL_STR(__aeabi_unwind_cpp_pr0) },
 };
 
 static const char __module_depends[]
@@ -30,4 +49,4 @@ __attribute__((section(".modinfo"))) =
 "depends=";
 
 
-MODULE_INFO(srcversion, "0BBD2D599EFA3126D21F0CC");
+MODULE_INFO(srcversion, "2584996CA01E50ACADAF950");

@@ -39,6 +39,9 @@
         "ide.h": "c",
         "new": "c",
         "ap3216creg.h": "c",
-        "spi.h": "c"
+        "spi.h": "c",
+        "delay.h": "c",
+        "icm20608reg.h": "c",
+        "cdev.h": "c"
     }
 }

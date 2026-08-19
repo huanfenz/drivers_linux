@@ -1,0 +1,1 @@
+cmd_/workdir/linux/IMX6ULL/drivers_linux/23_ramdisk_norequest/ramdisk.ko := arm-linux-gnueabihf-ld -EL -r  -T ./scripts/module-common.lds --build-id  -o /workdir/linux/IMX6ULL/drivers_linux/23_ramdisk_norequest/ramdisk.ko /workdir/linux/IMX6ULL/drivers_linux/23_ramdisk_norequest/ramdisk.o /workdir/linux/IMX6ULL/drivers_linux/23_ramdisk_norequest/ramdisk.mod.o
