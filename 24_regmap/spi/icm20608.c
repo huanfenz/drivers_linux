@@ -7,6 +7,7 @@
 #include <linux/of_gpio.h>
 #include <linux/spi/spi.h>  // 添加头文件
 #include <linux/delay.h>
+#include <linux/regmap.h>
 #include "icm20608reg.h"
 
 #define ICM20608_CNT 1
@@ -19,8 +20,6 @@ struct icm20608_dev {
     struct cdev cdev;
     struct class *class;
     struct device *device;
-    void *private_data;
-    struct device_node *nd;
     signed int gyro_x_adc;		/* 陀螺仪X轴原始值 	 */
 	signed int gyro_y_adc;		/* 陀螺仪Y轴原始值		*/
 	signed int gyro_z_adc;		/* 陀螺仪Z轴原始值 		*/
@@ -28,55 +27,36 @@ struct icm20608_dev {
 	signed int accel_y_adc;		/* 加速度计Y轴原始值	*/
 	signed int accel_z_adc;		/* 加速度计Z轴原始值 	*/
 	signed int temp_adc;		/* 温度原始值 			*/
+
+    struct regmap *regmap;  /* regmap结构体指针 */
 };
 
 struct icm20608_dev icm20608dev;
 
-/* SPI读寄存器 */
-static int icm20608_read_regs(struct icm20608_dev *dev, u8 reg, void *buf, int len)
+/* ICM20608的regmap配置: 寄存器地址/值均为8位, 读操作最高位置1 */
+static const struct regmap_config icm20608_regmap_config = {
+    .reg_bits = 8,
+    .val_bits = 8,
+    .read_flag_mask = 0x80,
+};
+
+static u8 icm20608_read_onereg(struct icm20608_dev *dev, u8 reg)
 {
-    u8 data = 0;
-    struct spi_device *spi = (struct spi_device *)dev->private_data;
+    unsigned int data = 0;
 
-    data = reg | 0x80;  /* 要读的寄存器地址 */
-    spi_write_then_read(spi, &data, 1, buf, len);
-
-    return 0;
-}
-
-/* SPI写寄存器 */
-static int icm20608_write_regs(struct icm20608_dev *dev, u8 reg, u8 *buf, int len)
-{
-    u8 *txdata;
-    struct spi_device *spi = (struct spi_device *)dev->private_data;
-
-    txdata = kzalloc(len + 1, GFP_KERNEL);
-
-    txdata[0] = reg & ~0x80;    /* 要写的寄存器地址 */
-    memcpy(&txdata[1], buf, len);
-    spi_write(spi, txdata, len + 1);
-
-    kfree(txdata);
-    return 0;
-}
-
-static int icm20608_read_onereg(struct icm20608_dev *dev, u8 reg)
-{
-    u8 data = 0;
-    icm20608_read_regs(dev, reg, &data, 1);
-    return data;
+    regmap_read(dev->regmap, reg, &data);
+    return (u8)data;
 }
 
 static void icm20608_write_onereg(struct icm20608_dev *dev, u8 reg, u8 value)
 {
-    u8 buf = value;
-    icm20608_write_regs(dev, reg, &buf, 1);
+    (void)regmap_write(dev->regmap, reg, value);
 }
 
 void icm20608_readdata(struct icm20608_dev *dev)
 {
 	unsigned char data[14] = { 0 };
-	icm20608_read_regs(dev, ICM20_ACCEL_XOUT_H, data, 14);
+    (void)regmap_bulk_read(dev->regmap, ICM20_ACCEL_XOUT_H, data, 14);
 
 	dev->accel_x_adc = (signed short)((data[0] << 8) | data[1]); 
 	dev->accel_y_adc = (signed short)((data[2] << 8) | data[3]); 
@@ -102,14 +82,14 @@ void icm20608_reginit(struct icm20608_dev *dev)
     value = icm20608_read_onereg(dev, ICM20_PWR_MGMT_1);
     printk("ICM20_PWR_MGMT_1 = %#X\n", value);
 
-    icm20608_write_onereg(&icm20608dev, ICM20_SMPLRT_DIV, 0x00); 	/* 输出速率是内部采样率					*/
-	icm20608_write_onereg(&icm20608dev, ICM20_GYRO_CONFIG, 0x18); 	/* 陀螺仪±2000dps量程 				*/
-	icm20608_write_onereg(&icm20608dev, ICM20_ACCEL_CONFIG, 0x18); 	/* 加速度计±16G量程 					*/
-	icm20608_write_onereg(&icm20608dev, ICM20_CONFIG, 0x04); 		/* 陀螺仪低通滤波BW=20Hz 				*/
-	icm20608_write_onereg(&icm20608dev, ICM20_ACCEL_CONFIG2, 0x04); /* 加速度计低通滤波BW=21.2Hz 			*/
-	icm20608_write_onereg(&icm20608dev, ICM20_PWR_MGMT_2, 0x00); 	/* 打开加速度计和陀螺仪所有轴 				*/
-	icm20608_write_onereg(&icm20608dev, ICM20_LP_MODE_CFG, 0x00); 	/* 关闭低功耗 						*/
-	icm20608_write_onereg(&icm20608dev, ICM20_FIFO_EN, 0x00);		/* 关闭FIFO						*/
+    icm20608_write_onereg(dev, ICM20_SMPLRT_DIV, 0x00); 	/* 输出速率是内部采样率				*/
+	icm20608_write_onereg(dev, ICM20_GYRO_CONFIG, 0x18); 	/* 陀螺仪±2000dps量程 				*/
+	icm20608_write_onereg(dev, ICM20_ACCEL_CONFIG, 0x18); 	/* 加速度计±16G量程 					*/
+	icm20608_write_onereg(dev, ICM20_CONFIG, 0x04); 		/* 陀螺仪低通滤波BW=20Hz 				*/
+	icm20608_write_onereg(dev, ICM20_ACCEL_CONFIG2, 0x04); /* 加速度计低通滤波BW=21.2Hz 			*/
+	icm20608_write_onereg(dev, ICM20_PWR_MGMT_2, 0x00); 	/* 打开加速度计和陀螺仪所有轴 			*/
+	icm20608_write_onereg(dev, ICM20_LP_MODE_CFG, 0x00); 	/* 关闭低功耗 						*/
+	icm20608_write_onereg(dev, ICM20_FIFO_EN, 0x00);		/* 关闭FIFO						*/
 }
 
 static int icm20608_open(struct inode *inode, struct file *filp)
@@ -127,7 +107,6 @@ static ssize_t icm20608_read(struct file *filp, char __user *buf,
                                size_t cnt, loff_t *offt)
 {
     signed int data[7];
-	long err = 0;
 	struct icm20608_dev *dev = (struct icm20608_dev *)filp->private_data;
 
 	icm20608_readdata(dev);
@@ -138,7 +117,8 @@ static ssize_t icm20608_read(struct file *filp, char __user *buf,
 	data[4] = dev->accel_y_adc;
 	data[5] = dev->accel_z_adc;
 	data[6] = dev->temp_adc;
-	err = copy_to_user(buf, data, sizeof(data));
+	if (copy_to_user(buf, data, sizeof(data)))
+		return -EFAULT;
 	return 0;
 }
 
@@ -201,7 +181,13 @@ static int icm20608_probe(struct spi_device *spi)
     spi->mode = SPI_MODE_0;
     spi_setup(spi);
 
-    icm20608dev.private_data = spi;
+    /* 初始化regmap, 使用devm_版本, probe失败或remove时自动释放 */
+    icm20608dev.regmap = devm_regmap_init_spi(spi, &icm20608_regmap_config);
+    if (IS_ERR(icm20608dev.regmap)) {
+        ret = PTR_ERR(icm20608dev.regmap);
+        printk("devm_regmap_init_spi failed.\n");
+        goto fail_device;
+    }
 
     /* 初始化icm_20608芯片 */
     icm20608_reginit(&icm20608dev);
@@ -222,8 +208,6 @@ fail_cdev:
 
 static int icm20608_remove(struct spi_device *spi)
 {
-    int ret = 0;
-
     printk("icm20608 remove\n");
 
     /* 销毁设备 */
@@ -234,8 +218,9 @@ static int icm20608_remove(struct spi_device *spi)
     cdev_del(&icm20608dev.cdev);
     /* 释放设备号 */
     unregister_chrdev_region(icm20608dev.devid, ICM20608_CNT);
+    /* regmap使用devm_版本, 无需手动释放 */
 
-    return ret;
+    return 0;
 }
 
 /* 传统匹配 */

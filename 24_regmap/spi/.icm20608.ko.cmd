@@ -1,0 +1,1 @@
+cmd_/workdir/linux/IMX6ULL/drivers_linux/24_regmap/spi/icm20608.ko := arm-linux-gnueabihf-ld -EL -r  -T ./scripts/module-common.lds --build-id  -o /workdir/linux/IMX6ULL/drivers_linux/24_regmap/spi/icm20608.ko /workdir/linux/IMX6ULL/drivers_linux/24_regmap/spi/icm20608.o /workdir/linux/IMX6ULL/drivers_linux/24_regmap/spi/icm20608.mod.o
